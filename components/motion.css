@@ -1,0 +1,39 @@
+@keyframes rds-unveil {
+  from {
+    clip-path: inset(-12% -12% 18% -12%);
+    opacity: 0;
+    translate: 0 28px;
+  }
+  62% { opacity: 1; }
+  to {
+    clip-path: inset(-12%);
+    opacity: 1;
+    translate: 0 0;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  #inicio [data-parallax] {
+    scale: var(--rds-scale, 1.03);
+    translate: 0 var(--rds-travel, 0%);
+  }
+
+  [data-reveal].rds-revealing:not(:focus-within) {
+    animation: rds-unveil 840ms cubic-bezier(.16, .8, .2, 1) var(--rds-delay, 0ms) backwards;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) and (hover: hover) and (pointer: fine) {
+  [data-tilt] {
+    transform: perspective(1200px) rotateX(var(--rds-y, 0deg)) rotateY(var(--rds-x, 0deg));
+    transition: transform 600ms cubic-bezier(.2, .7, .25, 1);
+  }
+
+  [data-tilt]:hover { transition-duration: 260ms; }
+
+  [data-magnet] {
+    translate: var(--rds-x, 0px) var(--rds-y, 0px);
+    transition: translate 350ms cubic-bezier(.18, .86, .25, 1), background-color 230ms,
+      color 230ms, border-color 230ms, box-shadow 230ms, transform 230ms;
+  }
+}

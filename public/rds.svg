@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 186 71" fill="none">
+<defs>
+<linearGradient id="gold" x1="0%" y1="0%" x2="30%" y2="100%">
+<stop stop-color="#c18b3f"/><stop offset=".38" stop-color="#ffe4a5"/><stop offset=".61" stop-color="#e2b464"/><stop offset=".82" stop-color="#ca913a"/><stop offset="1" stop-color="#f8d78c"/>
+</linearGradient></defs>
+<g fill="url(#gold)">
+<path d="M9 21Q19 13 51 12C69 11 79 3 101 2Q131 .5 151 10Q164 15 184 13L177 17Q160 17 148 12Q132 6 111 6Q96 6 86 10Q106 2 130 6Q100 0 71 11Q66 14 48 14Q21 15 9 21"/>
+<path d="M42 18Q63 17 80 18Q109 20 126 15Q143 10 169 19Q147 14 130 17Q103 22 83 20Z"/>
+<path d="M14 24H55C77 24 67 45 51 47L62 58H43L32 47H20L15 58H0L9 38H46C52 38 55 32 49 32H10Z"/>
+<path d="M72 24H107C140 24 128 58 98 58H65L74 38H89L84 49H99C110 49 117 32 105 32H68Z"/>
+<path d="M186 24L182 32H147C140 32 139 37 145 37H165C187 37 177 58 159 58H114L124 49H158C165 49 166 44 160 44H140C119 44 129 24 147 24Z"/>
+</g><path d="M9 24h16l-8 8H3zM121 49h13l-9 9h-13z" fill="#9550c9"/><text x="2" y="69.5" font-family="Arial,sans-serif" font-size="8.5" textLength="172" lengthAdjust="spacing" fill="#f9e5bf" font-weight="bold">ESTÉTICA AUTOMOTIVA</text>
+</svg>

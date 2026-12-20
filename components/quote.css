@@ -1,0 +1,138 @@
+dialog.rds-quote {
+  --rq-gold: #edc578;
+  position: fixed;
+  inset: 0;
+  margin: auto;
+  padding: 0;
+  width: min(34rem, calc(100vw - 1.5rem));
+  max-width: none;
+  max-height: calc(100dvh - 2rem);
+  border: 1px solid #ffffff2b;
+  border-radius: 20px;
+  background: #141415;
+  color: #faf9f7;
+  font: inherit;
+  text-align: left;
+  overflow: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  color-scheme: dark;
+  box-shadow: 0 22px 80px #0008;
+}
+.rds-quote::backdrop { background: #030304bd; backdrop-filter: blur(7px); }
+.rds-quote .rq-content { padding: clamp(1rem, 4.9vw, 2rem); }
+.rds-quote .rq-heading { display: flex; align-items: center; justify-content: space-between; gap: .6rem; }
+.rds-quote .rq-heading h2 {
+  margin: 0;
+  font: inherit;
+  font-size: clamp(1.42rem, 5.3vw, 2rem);
+  font-weight: 600;
+  line-height: 1.1;
+  letter-spacing: -.044em;
+  text-transform: none;
+}
+.rds-quote .rq-close {
+  display: grid;
+  place-items: center;
+  flex: 0 0 44px;
+  height: 44px;
+  margin-right: -.45rem;
+  border: 0;
+  border-radius: 50%;
+  color: inherit;
+  background: transparent;
+  cursor: pointer;
+}
+.rds-quote .rq-close:hover { background: #ffffff12; }
+.rds-quote .rq-info { margin: .4rem 0 0; color: #c1c0bf; font-size: 1rem; line-height: 1.5; }
+.rds-quote fieldset { padding: 0; margin: 1.4rem 0 0; border: 0; min-width: 0; }
+.rds-quote legend { padding: 0; font-size: .94rem; font-weight: 600; margin-bottom: .6rem; }
+.rds-quote .rq-options { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: .55rem; }
+.rds-quote .rq-options label {
+  display: flex;
+  align-items: center;
+  gap: .6rem;
+  min-height: 3.2rem;
+  padding: .68rem .85rem;
+  border: 1px solid #ffffff30;
+  border-radius: .8rem;
+  font-size: .94rem;
+  line-height: 1.3;
+  background: #ffffff03;
+  cursor: pointer;
+}
+.rds-quote .rq-options input {
+  margin: 0;
+  flex: none;
+  width: 1rem;
+  height: 1rem;
+  accent-color: var(--rq-gold);
+}
+.rds-quote .rq-options label:hover { border-color: #ffffff80; }
+.rds-quote .rq-options label:has(:checked) {
+  color: var(--rq-gold);
+  border-color: var(--rq-gold);
+  background: #edc5780f;
+}
+.rds-quote .rq-options label:only-child { grid-column: 1 / -1; }
+.rds-quote .rq-service { font-weight: 550; }
+.rds-quote .rq-price {
+  display: block;
+  margin-top: .2rem;
+  font-size: .875rem;
+  font-weight: 450;
+  line-height: 1.3;
+  color: #c5c3c1;
+  text-wrap: balance;
+}
+.rds-quote :checked + .rq-service .rq-price { color: #ffdea0; }
+.rds-quote .rq-preview { margin: .8rem 0; }
+.rds-quote .rq-preview summary { padding: .7rem 0; cursor: pointer; font-size: .9rem; color: #ddd; }
+.rds-quote .rq-preview p {
+  margin: 0 0 1.25rem;
+  padding: .1rem 0 .1rem 1rem;
+  border-left: 2px solid var(--rq-gold);
+  white-space: pre-line;
+  color: #d9d8d7;
+  font-size: 1rem;
+  line-height: 1.5;
+}
+.rds-quote .rq-whatsapp {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: .6rem;
+  padding: 1rem;
+  background: var(--rq-gold);
+  color: #151109;
+  border-radius: 2rem;
+  font-size: 1rem;
+  font-weight: 650;
+  text-decoration: none;
+}
+.rds-quote .rq-whatsapp:hover { background: #f7dba2; }
+.rds-quote :is(button, a, summary):focus-visible, .rds-quote label:has(:focus-visible) {
+  outline: 2px solid #fff;
+  outline-offset: 3px;
+}
+@media (max-width: 31rem) {
+  .rds-quote .rq-options label { gap: .4rem; padding: .63rem .55rem; font-size: .875rem; }
+  .rds-quote .rq-options { gap: .4rem; }
+  .rds-quote .rq-service { text-wrap: balance; }
+  .rds-quote .rq-price { font-size: .8125rem; }
+}
+@media (max-width: 22rem) {
+  .rds-quote .rq-options { grid-template-columns: 1fr; }
+  .rds-quote .rq-service { display: flex; align-items: center; justify-content: space-between; gap: .3rem; flex: 1; }
+  .rds-quote .rq-price { margin: 0; text-align: right; }
+}
+@media (max-height: 48rem), (max-width: 31rem) {
+  .rds-quote .rq-content { padding: 1rem; }
+  .rds-quote .rq-info { margin-top: .15rem; line-height: 1.35; }
+  .rds-quote fieldset { margin-top: .95rem; }
+  .rds-quote .rq-preview { margin: .4rem 0; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .rds-quote[open] { animation: rq-enter .24s cubic-bezier(.22, .74, .2, 1); }
+  @keyframes rq-enter { from { transform: translateY(12px); opacity: 0; } }
+}
