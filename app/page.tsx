@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import { MapPin, ChevronLeft, ChevronRight, ChevronDown, Menu, X, Check, Droplet, Flag, Gem, Plus, CalendarDays, MessageCircle, SlidersHorizontal } from "lucide-react";
 import { Logo, Whatsapp, Insta } from "@/components/Brand";
 import { services } from "@/lib/catalog";
+import PorscheCompare from "@/components/PorscheCompare";
 import Motion from "@/components/Motion";
 import Quote from "@/components/Quote";
 
@@ -61,17 +62,27 @@ type RequestQuote = {requestQuote:(id:string)=>void};
 function Hero({requestQuote}:RequestQuote){
  const [slide,go] = useState(0);
  const current=slides[slide];
- const touch=useRef([0,0]);
+ const touch=useRef<[number,number] | null>(null);
  function shift(n:number){go(old=>(old+n+slides.length)%slides.length)}
  return <section id="inicio" aria-label="Destaques da RDS" aria-roledescription="carrossel"
- onTouchStart={e=>{const t=e.touches[0];touch.current=[t.clientX,t.clientY]}}
- onTouchEnd={e=>{const t=e.changedTouches[0];const dx=t.clientX-touch.current[0];if(Math.abs(dx)>60 && Math.abs(dx)>1.5*Math.abs(t.clientY-touch.current[1]))shift(dx>0?-1:1)}}>
-   <div className="stage" data-parallax>
+ onTouchStart={e=>{
+   const t=e.touches[0];
+   touch.current=e.touches.length===1 && !(e.target as Element).closest(".comparison,button,a,input")
+     ? [t.clientX,t.clientY] : null;
+ }}
+ onTouchCancel={()=>{touch.current=null}}
+ onTouchEnd={e=>{
+   const start=touch.current;
+   touch.current=null;
+   if(!start) return;
+   const t=e.changedTouches[0], dx=t.clientX-start[0];
+   if(Math.abs(dx)>60 && Math.abs(dx)>1.5*Math.abs(t.clientY-start[1])) shift(dx>0?-1:1);
+ }}>
+   <div className="stage" data-parallax data-comparing={slide===0?"true":undefined}>
      {slides.map(({image,alt},index)=>
-     <div key={image} className={"shot shot-"+index+(index===slide?" lit":"")} aria-hidden={index!==slide}>
-       <img src={"/"+image+".webp"} alt={alt} fetchPriority={!index?"high":"low"} draggable="false"/>
-       {index===0 && <div className="rinse" aria-hidden="true"><img src="/espuma.webp" alt="" fetchPriority="low" draggable="false"/></div>}
-     </div>)}
+      <div key={image} className={"shot shot-"+index+(index===slide?" lit":"")} inert={index!==slide} aria-hidden={index!==slide}>
+       {index===0 ? <PorscheCompare cover/> : <img src={"/"+image+".webp"} alt={alt} fetchPriority="low" draggable="false"/>}
+      </div>)}
    </div>
    <div className="shell hero-layout">
     <div className="copy">
@@ -100,37 +111,6 @@ function Hero({requestQuote}:RequestQuote){
     </div>
    </div>
  </section>
-}
-
-function Compare(){
- const [position,setPosition] = useState(50);
- const area=useRef<HTMLDivElement>(null);
- const manual=useRef(false);
- useEffect(()=>{
-  const box=area.current;
-  if(!box || !window.IntersectionObserver) return;
-  const motion=matchMedia("(prefers-reduced-motion: reduce)");
-  let frame=0;
-  const reveal=()=>{
-    if(manual.current || motion.matches) return;
-    const rect=box.getBoundingClientRect();
-    const progress=Math.min(1,Math.max(0,(innerHeight-rect.top)/(innerHeight*.72)));
-    setPosition(Math.round(88-43*progress));
-  };
-  function schedule(){cancelAnimationFrame(frame);frame=requestAnimationFrame(reveal)}
-  const observer=new IntersectionObserver(([entry])=>{
-   if(entry.isIntersecting){window.addEventListener("scroll",schedule,{passive:true});schedule()}
-   else window.removeEventListener("scroll",schedule)
-  });
-  observer.observe(box);
-  return ()=>{cancelAnimationFrame(frame);observer.disconnect();window.removeEventListener("scroll",schedule)};
- },[]);
- return <div className="comparison" ref={area}>
-  <img src="/porsche.webp" alt="Simulação do acabamento após a lavagem" loading="lazy"/>
-  <img className="foam" style={{clipPath:"inset(0 "+(100-position)+"% 0 0)"}} src="/espuma.webp" alt="Simulação da lavagem com espuma" loading="lazy"/>
-  <div className="divider" style={{left:position+"%"}}><span><ChevronLeft/><ChevronRight/></span></div>
-  <input type="range" min="0" max="100" value={position} aria-label="Arraste para comparar a espuma e o acabamento" aria-valuetext={position+"% com espuma"} onPointerDown={()=>manual.current=true} onChange={e=>{manual.current=true;setPosition(Number(e.target.value))}}/>
- </div>
 }
 
 export default function Home(){
@@ -188,7 +168,7 @@ export default function Home(){
       </ol>
       <button className="btn primary" onClick={()=>select("comfort")} data-magnet><CalendarDays size={19}/>Agendar serviço</button>
      </div>
-     <figure data-reveal="80"><Compare/><figcaption>Arraste para revelar o brilho. Imagem ilustrativa.</figcaption></figure>
+     <figure data-reveal="80"><PorscheCompare/><figcaption>Arraste para comparar o interior antes e depois da limpeza. Imagens ilustrativas.</figcaption></figure>
     </div>
    </section>
    <section className="section shell split faq" id="duvidas">

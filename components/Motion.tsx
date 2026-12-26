@@ -21,9 +21,6 @@ function bindMotion() {
     if (previous === p) return;
     previous = p;
     layers.forEach(layer => {
-      // The foam sweeps diagonally over the same car as the visitor scrolls to the washes.
-      const wash = clamp((p - .015) / .49, 0, 1);
-      layer.style.setProperty("--wash", (wash * 116 - 8).toFixed(2) + "%");
       layer.style.setProperty("--rds-scale", (1.03 + p * 0.1).toFixed(4));
       layer.style.setProperty("--rds-travel", (p * 5.5).toFixed(3) + "%");
     });
