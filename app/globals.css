@@ -43,9 +43,18 @@ nav a[aria-current]:after{transform:translateX(-50%)}
 #inicio .stage[data-comparing]{translate:none;scale:none}
 .hero-layout{pointer-events:none}
 .hero-layout :is(button,a){pointer-events:auto}
-.shot img{position:absolute;left:14%;width:98%;top:52%;translate:0 -50%;height:auto;mask-image:linear-gradient(90deg,transparent,#000 21%),linear-gradient(180deg,transparent,#000 13%,#000 79%,transparent 99.9%);mask-composite:intersect;transform:scale(1.075);transition:transform 1.4s var(--ease)}
+/* Center each layer by layout so animations cannot override its position. */
+.shot,.compare-photos,.before-photo{display:flex;align-items:center}
+.shot img{
+ position:relative;left:14%;width:98%;height:auto;
+ mask-image:linear-gradient(90deg,transparent,#000 21%),linear-gradient(180deg,transparent,#000 13%,#000 79%,transparent 99.9%);
+ mask-composite:intersect;
+}
 .shot-2 img{left:9%}
-.shot.lit img{transform:scale(1);animation:approach 1.6s var(--ease)}
+.shot>img{transform:scale(1.075);transition:transform 1.4s var(--ease)}
+.shot.lit>img{transform:scale(1);animation:approach 1.6s var(--ease)}
+.shot.lit .compare-photos{animation:photo-in .4s ease-out}
+@keyframes photo-in{from{opacity:.45}}
 .stage:after,.stage .compare-photos:after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,#060607 0%,#070709d9 10%,#06060722 28%,transparent 48%,transparent 65%,#06060770 81%,#070708 97%),linear-gradient(90deg,#070708 5%,#070708ed 24%,#070708b3 38%,#07070833 55%,transparent 75%)}
 .hero-layout{position:relative;display:flex;align-items:center;height:100%;padding-block:var(--bar) 96px}
 .copy{padding-top:12px;max-width:62%}
@@ -121,16 +130,21 @@ h3{font:700 clamp(1.8rem,2.4vw,3rem)/1.08 Barlow,sans-serif;text-transform:upper
 .steps strong{font-size:1.1rem}
 .steps p{margin-top:4px;max-width:380px}
 .steps svg{margin-top:2px;stroke-width:1.6}
-/* The before layer and the control share the same horizontal bounds. */
+/* One shared coordinate keeps the crop and handle together during a sweep. */
+@property --fraction{syntax:"<number>";inherits:true;initial-value:0.5}
 .comparison{--start:0%;position:relative;isolation:isolate;overflow:hidden}
+.comparison[data-sweep]{transition:--fraction .55s cubic-bezier(.22,.72,.26,1)}
 .compare-photos,.before-photo,.compare-tools,.compare-range input{position:absolute;inset:0}
-.before-photo{clip-path:inset(0 calc((1 - var(--fraction)) * (100% - var(--start))) 0 0)}
+.before-photo{
+ clip-path:inset(0 calc((1 - var(--fraction)) * (100% - var(--start))) 0 0);
+ opacity:clamp(0,calc(40 * var(--fraction)),1);
+}
 .compare-photos{pointer-events:none}
 .shot .comparison{--start:47%;position:absolute;inset:0}
 .shot .interior img{left:31%;width:73%;max-height:100%;object-fit:cover;object-position:50% 54%}
 .shot .compare-tools{inset:max(calc(var(--bar) + 16px),15%) 0 max(105px,14%) var(--start)}
 .compare-tools{display:flex;flex-direction:column;align-items:center;gap:6px;pointer-events:none}
-.compare-range{position:relative;flex:1;width:100%;min-height:0}
+.compare-range{position:relative;flex:1;width:100%;min-height:0;overflow:hidden}
 .compare-range input{
  width:100%;height:100%;margin:0;padding:0;appearance:none;-webkit-appearance:none;
  cursor:ew-resize;opacity:0;pointer-events:auto;touch-action:pan-y pinch-zoom;
@@ -138,21 +152,36 @@ h3{font:700 clamp(1.8rem,2.4vw,3rem)/1.08 Barlow,sans-serif;text-transform:upper
 .compare-range input::-webkit-slider-thumb{-webkit-appearance:none;width:1px;height:100%}
 .compare-range input::-moz-range-thumb{width:1px;height:100%;border:0}
 .compare-labels{
- position:absolute;top:12px;inset-inline:5%;display:flex;justify-content:space-between;
- font-size:.8rem;line-height:1.5;letter-spacing:.09em;font-weight:700;text-transform:uppercase;
+ position:absolute;z-index:1;top:10px;inset-inline:5%;
+ display:flex;justify-content:space-between;pointer-events:none;
 }
-.compare-labels span{padding:5px 12px;border-radius:20px;background:#070708bd;color:#fffaf0;box-shadow:0 1px 8px #0002}
-.divider,.grip{position:absolute;left:calc(var(--fraction) * 100%);transform:translateX(-50%)}
-.divider{width:2px;inset-block:0;background:linear-gradient(transparent,#ffe3a4 12%,#fff 50%,#ffe3a4 88%,transparent)}
+.compare-labels button{
+ position:relative;pointer-events:auto;min-height:44px;padding:0 15px;
+ font-weight:700;font-size:.8rem;letter-spacing:.09em;text-transform:uppercase;
+ color:#fffaf0;isolation:isolate;border-radius:30px;
+}
+.compare-labels button:before{
+ content:"";position:absolute;z-index:-1;inset:5px 0;border:1px solid #edc57880;
+ background:#090909c9;border-radius:inherit;box-shadow:0 1px 9px #0003;transition:border-color .18s;
+}
+.compare-labels button:hover:before{border-color:var(--gold)}
+.compare-labels button[aria-pressed=true]{color:#171108}
+.compare-labels button[aria-pressed=true]:before{background:var(--shine)}
+.divider{
+ position:absolute;left:calc(var(--fraction) * 100%);transform:translateX(-50%);
+ width:2px;inset-block:0;background:linear-gradient(transparent,#ffe3a4 12%,#fff 50%,#ffe3a4 88%,transparent);
+ box-shadow:0 0 9px #0004;
+}
 .grip{
- top:50%;left:clamp(25px,calc(var(--fraction) * 100%),100% - 25px);
- transform:translate(-50%,-50%);display:flex;align-items:center;justify-content:center;
- width:46px;height:46px;border-radius:50%;border:1.5px solid var(--gold);
- color:#ffe7b4;background:#0a0909db;box-shadow:0 2px 14px #0006;transition:background .2s,color .2s;
+ position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);
+ display:flex;align-items:center;justify-content:center;width:46px;height:46px;
+ border-radius:50%;border:1px solid #fff2c8;color:#1c150b;background:var(--shine);
+ box-shadow:0 2px 14px #0008;transition:box-shadow .2s;
 }
 .grip svg{width:19px;height:19px}
-.compare-range:has(:focus-visible) .grip{outline:2px solid white;outline-offset:3px}
-.compare-range:has(:active) .grip{background:var(--gold);color:#09090a}
+.compare-range:has(input:focus-visible) .grip{outline:2px solid white;outline-offset:3px}
+.compare-range:has(input:active) .grip{box-shadow:0 0 0 7px #edc57844,0 2px 14px #0008}
+
 .view-switch{
  display:flex;pointer-events:auto;background:#080808e6;padding:3px;border-radius:50px;
  border:1px solid #ebcd8c66;box-shadow:0 2px 14px #0006;
@@ -237,7 +266,7 @@ figcaption{font-size:.875rem;color:#b6b4b0;margin-top:12px;text-align:center}
    height:auto;min-height:0;overflow:hidden;scale:none;translate:none;
  }
  .shot img,.shot .interior img{
-   inset:0;translate:none;width:100%;height:100%;
+   inset:0;width:100%;height:100%;
    object-fit:cover;object-position:77% 50%;
    -webkit-mask-image:none;mask-image:none;
  }
