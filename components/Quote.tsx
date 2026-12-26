@@ -1,49 +1,8 @@
 "use client";
 
-import { useEffect, useLayoutEffect, useRef, useState } from "react";
+import { useLayoutEffect, useRef, useState } from "react";
 import { services, vehicles, whatsappUrl } from "@/lib/catalog";
 import "./quote.css";
-
-function useQuoteLink(service: string, vehicle: string) {
-  const expected = whatsappUrl(service, vehicle);
-  const [link, setLink] = useState("");
-
-  useEffect(() => {
-    const controller = new AbortController();
-    const params = new URLSearchParams({ service, vehicle });
-    const timer = window.setTimeout(() => controller.abort(), 5000);
-
-    async function loadQuote() {
-      try {
-        const response = await fetch(`/api/orcamento?${params}`, {
-          signal: controller.signal,
-          redirect: "error",
-        });
-        if (!response.ok) return;
-        const payload: unknown = await response.json();
-        if (!payload || typeof payload !== "object" || !("url" in payload)) return;
-        const { url } = payload;
-        if (typeof url !== "string" || url !== expected || controller.signal.aborted) return;
-        const parsed = new URL(url);
-        if (parsed.origin === "https://wa.me" && parsed.pathname === "/5579999575737") {
-          setLink(url);
-        }
-      } catch {
-        // Keep the locally composed link available on slow or unavailable connections.
-      } finally {
-        window.clearTimeout(timer);
-      }
-    }
-
-    void loadQuote();
-    return () => {
-      controller.abort();
-      window.clearTimeout(timer);
-    };
-  }, [service, vehicle, expected]);
-
-  return link === expected ? link : expected;
-}
 
 export default function Quote({ initialService, onClose }: {
   initialService: string;
@@ -56,7 +15,7 @@ export default function Quote({ initialService, onClose }: {
   const [carType, setCarType] = useState("Carro");
   const isMoto = service === "motos";
   const vehicle = isMoto ? "Moto" : carType;
-  const href = useQuoteLink(service, vehicle);
+  const href = whatsappUrl(service, vehicle);
   const message = new URL(href).searchParams.get("text");
 
   useLayoutEffect(() => {

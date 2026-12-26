@@ -1,7 +1,7 @@
-@font-face{font-family:DM;src:url('/fonts/DMSans_400Regular.woff') format('woff');font-display:swap;font-weight:400}
-@font-face{font-family:DM;src:url('/fonts/DMSans_700Bold.woff') format('woff');font-display:swap;font-weight:600 900}
-@font-face{font-family:Bebas;src:url('/fonts/BebasNeue_400Regular.woff') format('woff');font-display:swap;font-weight:400}
-@font-face{font-family:Barlow;src:url('/fonts/BarlowCondensed_700Bold.woff') format('woff');font-display:swap;font-weight:700}
+@font-face{font-family:DM;src:url('/rds-estetica-aracaju/fonts/DMSans_400Regular.woff') format('woff');font-display:swap;font-weight:400}
+@font-face{font-family:DM;src:url('/rds-estetica-aracaju/fonts/DMSans_700Bold.woff') format('woff');font-display:swap;font-weight:600 900}
+@font-face{font-family:Bebas;src:url('/rds-estetica-aracaju/fonts/BebasNeue_400Regular.woff') format('woff');font-display:swap;font-weight:400}
+@font-face{font-family:Barlow;src:url('/rds-estetica-aracaju/fonts/BarlowCondensed_700Bold.woff') format('woff');font-display:swap;font-weight:700}
 :root{color-scheme:dark;--gold:#edc578;--shine:linear-gradient(108deg,#e3ac50,#ffe2a0 45%,#e0aa51 90%);--ink:#09090a;--muted:#bdbbb9;--line:#ffffff23;--bar:96px;--ease:cubic-bezier(.18,.78,.19,1);--gutter:6.5vw}
 *{box-sizing:border-box}
 body,h1,h2,h3,p,figure,ul,ol{margin:0}

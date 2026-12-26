@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import { MapPin, ChevronLeft, ChevronRight, ChevronDown, Menu, X, Check, Droplet, Flag, Gem, Plus, CalendarDays, MessageCircle, SlidersHorizontal } from "lucide-react";
 import { Logo, Whatsapp, Insta } from "@/components/Brand";
 import { services } from "@/lib/catalog";
+import { asset } from "@/lib/asset";
 import PorscheCompare from "@/components/PorscheCompare";
 import Motion from "@/components/Motion";
 import Quote from "@/components/Quote";
@@ -81,7 +82,7 @@ function Hero({requestQuote}:RequestQuote){
    <div className="stage" data-parallax data-comparing={slide===0?"true":undefined}>
      {slides.map(({image,alt},index)=>
       <div key={image} className={"shot shot-"+index+(index===slide?" lit":"")} inert={index!==slide} aria-hidden={index!==slide}>
-       {index===0 ? <PorscheCompare cover/> : <img src={"/"+image+".webp"} alt={alt} fetchPriority="low" draggable="false"/>}
+       {index===0 ? <PorscheCompare cover/> : <img src={asset("/"+image+".webp")} alt={alt} fetchPriority="low" draggable="false"/>}
       </div>)}
    </div>
    <div className="shell hero-layout">
@@ -150,7 +151,7 @@ export default function Home(){
     <div className="services">
      {extras.map(({id,title,description},i)=>
       <article key={id} data-reveal={i*60}>
-       <div className="media" data-tilt><img loading="lazy" src={"/"+id+".webp"} alt="" width="760" height="504"/></div>
+       <div className="media" data-tilt><img loading="lazy" src={asset("/"+id+".webp")} alt="" width="760" height="504"/></div>
        <h3>{title}</h3><p>{description}</p>
        <button className="under" onClick={()=>select(id)} aria-label={"Pedir orçamento para "+title}>Pedir orçamento</button>
       </article>)}

@@ -1,3 +1,4 @@
+import { asset } from "@/lib/asset";
 export function Whatsapp({size=20}:{size?:number}) {
  return <svg width={size} height={size} viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
   <path fillRule="evenodd" d="M12.06 1.05A10.92 10.92 0 0 0 2.6 17.43L1 23.25l5.96-1.56A10.92 10.92 0 1 0 12.06 1.05Zm0 1.85a9.07 9.07 0 1 1-4.52 16.94l-.34-.2-3.54.94.95-3.46-.22-.36A9.07 9.07 0 0 1 12.06 2.9Z" />
@@ -8,5 +9,5 @@ export function Insta(){
  return <svg width="20" height="20" viewBox="0 0 24 24" stroke="currentColor" fill="none" strokeWidth="1.9" aria-hidden="true"><rect x="2.7" y="2.7" width="18.6" height="18.6" rx="5.2"/><circle cx="12" cy="12" r="4.35"/><circle cx="17.8" cy="6.3" r="1.2" fill="currentColor" stroke="none"/></svg>
 }
 export function Logo(){
- return <a href="#inicio" className="brand" aria-label="RDS Estética Automotiva, início"><img src="/rds.svg" alt="RDS Estética Automotiva" width="134" height="51"/></a>
+ return <a href="#inicio" className="brand" aria-label="RDS Estética Automotiva, início"><img src={asset("/rds.svg")} alt="RDS Estética Automotiva" width="134" height="51"/></a>
 }

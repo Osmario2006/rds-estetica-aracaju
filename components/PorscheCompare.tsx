@@ -2,6 +2,7 @@
 
 import { useState, type CSSProperties } from "react";
 import { ChevronLeft, ChevronRight } from "lucide-react";
+import { asset } from "@/lib/asset";
 
 const views = {
  exterior: {
@@ -33,9 +34,9 @@ export default function PorscheCompare({cover = false}: {cover?: boolean}) {
    style={{"--fraction":position/100} as CSSProperties}>
   <div className="compare-photos" key={view}>
    {/* The second comparison also warms the two interior images for the cover switch. */}
-   <img src={"/"+image+".webp"} alt={after} loading="eager" fetchPriority={cover?"high":"low"} draggable="false"/>
+   <img src={asset("/"+image+".webp")} alt={after} loading="eager" fetchPriority={cover?"high":"low"} draggable="false"/>
    <div className="before-photo">
-    <img src={"/"+image+"-antes.webp"} alt={before} loading="eager" fetchPriority={cover?"auto":"low"} draggable="false"/>
+    <img src={asset("/"+image+"-antes.webp")} alt={before} loading="eager" fetchPriority={cover?"auto":"low"} draggable="false"/>
    </div>
   </div>
   <div className="compare-tools">
