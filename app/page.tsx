@@ -12,7 +12,7 @@ const links = [["inicio", "Início"],["lavagens","Lavagens"],["servicos","Servi�
 const ig = "https://www.instagram.com/garage.rds79/";
 const wa = "https://wa.me/5579999575737";
 const slides = [
-  {image:"porsche", alt:"Porsche grafite com gotas de água na pintura", title:"Cuidado que se vê.", second:"Brilho que fica.", description:"Lavagem e detalhamento de carros e motos com atendimento a domicílio em Aracaju.", id:"comfort"},
+  {image:"porsche", alt:"Porsche grafite limpo e seco", title:"Cuidado que se vê.", second:"Brilho que fica.", description:"Lavagem e detalhamento de carros e motos com atendimento a domicílio em Aracaju.", id:"comfort"},
   {image:"bmw", alt:"Reflexos na pintura de um BMW grafite",title:"Polimento que", second:"realça a cor.",description:"Recupere o brilho da pintura e suavize marcas superficiais com o polimento da RDS.",id:"polimento"},
   {image:"moto",alt:"Moto preta com detalhes dourados",title:"Duas rodas.",second:"Mesmo cuidado.",description:"Da carenagem às rodas, uma limpeza minuciosa para cada detalhe da sua moto.",id:"motos"}
 ];

@@ -7,7 +7,7 @@ const views = {
  exterior: {
    label: "Exterior", image: "porsche",
    before: "Porsche grafite com poeira e respingos de lama na carroceria",
-   after: "Porsche lavado com reflexos na pintura e gotas de água no capô",
+   after: "Porsche limpo e seco com reflexos na pintura grafite",
  },
  interior: {
    label: "Interior", image: "interior",
