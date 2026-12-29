@@ -1,7 +1,7 @@
 // Node 24 • node --test tests/orcamento.test.mjs
 import assert from "node:assert/strict";
 import test from "node:test";
-import { services, vehicles, whatsappUrl } from "../lib/catalog.ts";
+import { chatUrl, services, vehicles, whatsappUrl } from "../lib/catalog.ts";
 
 const titulos = {
   comfort: "Lavagem Comfort",
@@ -92,3 +92,9 @@ for (const [caso, service, vehicle] of [
     assert.throws(() => whatsappUrl(service, vehicle), RangeError);
   });
 }
+
+test("Links gerais do WhatsApp levam a mensagem completa", () => {
+  const link = new URL(chatUrl("Olá, RDS! Tudo bem? 100% & mais"));
+  assert.equal(link.origin + link.pathname, "https://wa.me/5579999575737");
+  assert.equal(link.searchParams.get("text"), "Olá, RDS! Tudo bem? 100% & mais");
+});

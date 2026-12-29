@@ -3,15 +3,19 @@
 import { useEffect, useRef, useState } from "react";
 import { MapPin, ChevronLeft, ChevronRight, ChevronDown, Menu, X, Check, Droplet, Flag, Gem, Plus, CalendarDays, MessageCircle, SlidersHorizontal } from "lucide-react";
 import { Logo, Whatsapp, Insta } from "@/components/Brand";
-import { services } from "@/lib/catalog";
+import { chatUrl, instagram as ig, services } from "@/lib/catalog";
 import { asset } from "@/lib/asset";
+import Photo from "@/components/Photo";
 import PorscheCompare from "@/components/PorscheCompare";
 import Motion from "@/components/Motion";
 import Quote from "@/components/Quote";
 
 const links = [["inicio", "Início"],["lavagens","Lavagens"],["servicos","Serviços"],["atendimento","Atendimento"],["duvidas","Dúvidas"]];
-const ig = "https://www.instagram.com/garage.rds79/";
-const wa = "https://wa.me/5579999575737";
+const chat = {
+  menu: chatUrl("Olá, RDS! Vim pelo site e gostaria de agendar um serviço em Aracaju."),
+  duvidas: chatUrl("Olá, RDS! Vi as dúvidas frequentes no site e gostaria de perguntar uma coisa."),
+  rodape: chatUrl("Olá, RDS! Vim pelo site e gostaria de mais informações sobre os serviços."),
+};
 const slides = [
   {image:"porsche", alt:"Porsche grafite limpo e seco", title:"Cuidado que se vê.", second:"Brilho que fica.", description:"Lavagem e detalhamento de carros e motos com atendimento a domicílio em Aracaju.", id:"comfort"},
   {image:"bmw", alt:"Reflexos na pintura de um BMW grafite",title:"Polimento que", second:"realça a cor.",description:"Recupere o brilho da pintura e suavize marcas superficiais com o polimento da RDS.",id:"polimento"},
@@ -54,7 +58,7 @@ function Header(){
    <nav id="nav" className={show?"expanded":""} aria-label="Navegação principal">
     {links.map(([id,label])=><a href={"#"+id} key={id} aria-current={active===id?"location":undefined}>{label}</a>)}
    </nav>
-   <a className="whats" href={wa} target="_blank" rel="noopener noreferrer" data-magnet><Whatsapp/> WhatsApp</a>
+   <a className="whats" href={chat.menu} target="_blank" rel="noopener noreferrer" data-magnet><Whatsapp/> WhatsApp</a>
   </div>
  </header>
 }
@@ -82,15 +86,15 @@ function Hero({requestQuote}:RequestQuote){
    <div className="stage" data-parallax data-comparing={slide===0?"true":undefined}>
      {slides.map(({image,alt},index)=>
       <div key={image} className={"shot shot-"+index+(index===slide?" lit":"")} inert={index!==slide} aria-hidden={index!==slide}>
-       {index===0 ? <PorscheCompare cover/> : <img src={asset("/"+image+".webp")} alt={alt} fetchPriority="low" draggable="false"/>}
+       {index===0 ? <PorscheCompare cover/> : <Photo name={image} alt={alt} width={1254} height={624} fetchPriority="low"/>}
       </div>)}
    </div>
    <div className="shell hero-layout">
     <div className="copy">
-     <p className="kicker"><i/>Estética automotiva</p>
+     <h1 className="kicker"><i/>Estética automotiva em Aracaju</h1>
      <div aria-live="polite" aria-atomic="true">
       <div className="hero-text" key={slide}>
-       <h1><span>{current.title}</span> <span className="gold">{current.second}</span></h1>
+       <div className="headline"><span>{current.title}</span> <span className="gold">{current.second}</span></div>
        <p>{current.description}</p>
       </div>
      </div>
@@ -176,7 +180,7 @@ export default function Home(){
     <div data-reveal>
      <p className="kicker"><i/>Dúvidas frequentes</p>
      <h2>Antes de <em>agendar</em></h2>
-     <a href={wa} target="_blank" rel="noopener noreferrer" className="ig"><Whatsapp/>Falar com a RDS</a>
+     <a href={chat.duvidas} target="_blank" rel="noopener noreferrer" className="ig"><Whatsapp/>Falar com a RDS</a>
     </div>
     <div data-reveal="80">
      {questions.map(([question,answer])=>
@@ -186,7 +190,7 @@ export default function Home(){
   </main>
   <footer>
    <div className="shell">
-    <div className="contact"><Logo/><a href={wa} target="_blank" rel="noopener noreferrer"><Whatsapp/>(79) 99957-5737</a><a href={ig} target="_blank" rel="noopener noreferrer"><Insta/>@garage.rds79</a><span><MapPin size={19}/>Aracaju, SE</span></div>
+    <div className="contact"><Logo/><a href={chat.rodape} target="_blank" rel="noopener noreferrer"><Whatsapp/>(79) 99957-5737</a><a href={ig} target="_blank" rel="noopener noreferrer"><Insta/>@garage.rds79</a><span><MapPin size={19}/>Aracaju, SE</span></div>
     <div className="legal"><span>© RDS Estética Automotiva</span><span>Imagens ilustrativas</span></div>
    </div>
   </footer>

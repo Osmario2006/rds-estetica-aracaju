@@ -2,16 +2,16 @@
 
 import { useState, type CSSProperties } from "react";
 import { ChevronLeft, ChevronRight } from "lucide-react";
-import { asset } from "@/lib/asset";
+import Photo from "@/components/Photo";
 
 const views = {
  exterior: {
-   label: "Exterior", image: "porsche",
+   label: "Exterior", image: "porsche", size: {width: 1860, height: 845},
    before: "Porsche grafite com poeira e respingos de lama na carroceria",
    after: "Porsche limpo e seco com reflexos na pintura grafite",
  },
  interior: {
-   label: "Interior", image: "interior",
+   label: "Interior", image: "interior", size: {width: 1536, height: 1024},
    before: "Interior do Porsche com marcas de sapato no tapete e migalhas no banco",
    after: "Interior do Porsche com tapete aspirado e banco de couro caramelo limpo",
  }
@@ -21,7 +21,7 @@ export default function PorscheCompare({cover = false}: {cover?: boolean}) {
  const [view, setView] = useState<keyof typeof views>(cover ? "exterior" : "interior");
  const [position, setPosition] = useState(50);
  const [animate, setAnimate] = useState(false);
- const {label, image, before, after} = views[view];
+ const {label, image, size, before, after} = views[view];
  function reveal(value: number) {
    setAnimate(true);
    setPosition(current => current===value ? 50 : value);
@@ -34,9 +34,9 @@ export default function PorscheCompare({cover = false}: {cover?: boolean}) {
    style={{"--fraction":position/100} as CSSProperties}>
   <div className="compare-photos" key={view}>
    {/* The second comparison also warms the two interior images for the cover switch. */}
-   <img src={asset("/"+image+".webp")} alt={after} loading="eager" fetchPriority={cover?"high":"low"} draggable="false"/>
+   <Photo name={image} {...size} alt={after} loading="eager" fetchPriority={cover?"high":"low"}/>
    <div className="before-photo">
-    <img src={asset("/"+image+"-antes.webp")} alt={before} loading="eager" fetchPriority={cover?"auto":"low"} draggable="false"/>
+    <Photo name={image+"-antes"} {...size} alt={before} loading="eager" fetchPriority={cover?"auto":"low"}/>
    </div>
   </div>
   <div className="compare-tools">

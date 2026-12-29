@@ -23,6 +23,8 @@ npm run build
 ## Manutenção
 
 - O catálogo e a montagem da mensagem ficam em `lib/catalog.ts`. Ao atualizar preços, revise também as perguntas frequentes em `app/page.tsx` e os testes em `tests/orcamento.test.mjs`.
+- Os dados do negócio lidos pelo Google ficam em `lib/schema.ts`. A imagem do link no WhatsApp é `public/compartilhar.jpg`.
+- As fotos `-celular.webp` são recortes das originais. Ao trocar uma foto, refaça o recorte com o mesmo nome.
 - O visitante revisa e envia a mensagem no WhatsApp. A equipe confirma a reserva na conversa.
 - O código usa Next.js, React e TypeScript e gera um site estático, sem servidor.
 - Cada envio para a branch `main` testa e publica o site no GitHub Pages (`.github/workflows/pages.yml`).

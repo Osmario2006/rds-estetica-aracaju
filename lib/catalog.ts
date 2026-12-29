@@ -1,3 +1,9 @@
+export const phone = "5579999575737";
+export const instagram = "https://www.instagram.com/garage.rds79/";
+
+/** Link do WhatsApp da RDS com a mensagem já escrita. */
+export const chatUrl = (message: string) => `https://wa.me/${phone}?text=${encodeURIComponent(message)}`;
+
 export const services = [
   {
     id: "comfort",
@@ -69,5 +75,5 @@ export function whatsappUrl(service: string, vehicle: string): string {
     `Veículo: ${vehicle}`,
     "Podem confirmar o valor e os horários disponíveis para atendimento em Aracaju?",
   ].join("\n");
-  return `https://wa.me/5579999575737?text=${encodeURIComponent(message)}`;
+  return chatUrl(message);
 }
