@@ -323,3 +323,7 @@ figcaption{font-size:.875rem;color:#b6b4b0;margin-top:12px;text-align:center}
  html{scroll-behavior:auto}
  *,*:before,*:after{animation:none!important;transition:none!important}
 }
+
+/* Resposta imediata ao toque e ao clique. */
+:is(.btn,.round,.whats,.under,.menu,.tracks button,.compare-labels button,.view-switch button,.faq summary,.ig,.contact a,.rq-close,.rq-options label,.rq-whatsapp){-webkit-tap-highlight-color:transparent}
+:is(.btn,.round,.whats,.under,.menu,.tracks button,.compare-labels button,.view-switch button,.faq summary,.ig,.contact a,.rq-close,.rq-options label,.rq-whatsapp):active{scale:.96;filter:brightness(1.25)}

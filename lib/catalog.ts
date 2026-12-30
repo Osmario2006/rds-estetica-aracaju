@@ -63,16 +63,20 @@ export const services = [
 
 export const vehicles = ["Carro", "SUV ou picape", "Moto"];
 
-export function whatsappUrl(service: string, vehicle: string): string {
+export function whatsappUrl(service: string, vehicle: string, neighborhood = ""): string {
   const item = services.find(({ id }) => id === service);
   if (!item || !vehicles.includes(vehicle) || (service === "motos") !== (vehicle === "Moto")) {
     throw new RangeError("Escolha um serviço compatível com o veículo.");
   }
 
+  // Aceita o bairro como a pessoa digitar: tira espaços sobrando e quebras de linha.
+  const bairro = neighborhood.replace(/\s+/g, " ").trim().slice(0, 60);
+
   const message = [
     "Olá, RDS! Gostaria de solicitar um orçamento.",
     `Serviço: ${item.title}`,
     `Veículo: ${vehicle}`,
+    ...(bairro ? [`Bairro: ${bairro}`] : []),
     "Podem confirmar o valor e os horários disponíveis para atendimento em Aracaju?",
   ].join("\n");
   return chatUrl(message);

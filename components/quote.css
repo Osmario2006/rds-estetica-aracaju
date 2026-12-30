@@ -86,6 +86,21 @@ dialog.rds-quote {
   text-wrap: balance;
 }
 .rds-quote :checked + .rq-service .rq-price { color: #ffdea0; }
+.rds-quote .rq-bairro { display: block; margin-top: .95rem; font-size: .94rem; font-weight: 600; }
+.rds-quote .rq-bairro input {
+  display: block;
+  width: 100%;
+  min-height: 3rem;
+  margin-top: .5rem;
+  padding: .6rem .85rem;
+  border: 1px solid #ffffff30;
+  border-radius: .8rem;
+  background: #ffffff03;
+  font-size: 1rem;
+  font-weight: 400;
+  cursor: text;
+}
+.rds-quote .rq-bairro input:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
 .rds-quote .rq-preview { margin: .8rem 0; }
 .rds-quote .rq-preview summary { padding: .7rem 0; cursor: pointer; font-size: .9rem; color: #ddd; }
 .rds-quote .rq-preview p {
@@ -111,7 +126,7 @@ dialog.rds-quote {
   text-decoration: none;
 }
 .rds-quote .rq-whatsapp:hover { background: #f7dba2; }
-.rds-quote :is(button, a, summary):focus-visible, .rds-quote label:has(:focus-visible) {
+.rds-quote :is(button, a, summary):focus-visible, .rds-quote .rq-options label:has(:focus-visible) {
   outline: 2px solid #fff;
   outline-offset: 3px;
 }

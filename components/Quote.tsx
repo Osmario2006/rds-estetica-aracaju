@@ -13,9 +13,10 @@ export default function Quote({ initialService, onClose }: {
     () => services.find(({ id }) => id === initialService)?.id ?? services[0].id,
   );
   const [carType, setCarType] = useState("Carro");
+  const [neighborhood, setNeighborhood] = useState("");
   const isMoto = service === "motos";
   const vehicle = isMoto ? "Moto" : carType;
-  const href = whatsappUrl(service, vehicle);
+  const href = whatsappUrl(service, vehicle, neighborhood);
   const message = new URL(href).searchParams.get("text");
 
   useLayoutEffect(() => {
@@ -77,6 +78,13 @@ export default function Quote({ initialService, onClose }: {
             ))}
           </div>
         </fieldset>
+        <label className="rq-bairro">
+          Bairro (opcional)
+          <input
+            type="text" name="rq-bairro" maxLength={60} autoComplete="address-level3" placeholder="Ex.: Atalaia"
+            value={neighborhood} onChange={(event) => setNeighborhood(event.target.value)}
+          />
+        </label>
         <details className="rq-preview">
           <summary>Conferir mensagem</summary>
           <p aria-live="polite">{message}</p>

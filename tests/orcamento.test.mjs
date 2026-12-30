@@ -98,3 +98,9 @@ test("Links gerais do WhatsApp levam a mensagem completa", () => {
   assert.equal(link.origin + link.pathname, "https://wa.me/5579999575737");
   assert.equal(link.searchParams.get("text"), "Olá, RDS! Tudo bem? 100% & mais");
 });
+
+test("Bairro é opcional e entra limpo na mensagem", () => {
+  const texto = (...bairro) => new URL(whatsappUrl("sport", "Carro", ...bairro)).searchParams.get("text");
+  assert.equal(texto("   "), texto());
+  assert.match(texto("  Treze \n de   Julho "), /\nBairro: Treze de Julho\n/);
+});
