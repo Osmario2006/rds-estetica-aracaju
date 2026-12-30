@@ -16,11 +16,6 @@ const chat = {
   duvidas: chatUrl("Olá, RDS! Vi as dúvidas frequentes no site e gostaria de perguntar uma coisa."),
   rodape: chatUrl("Olá, RDS! Vim pelo site e gostaria de mais informações sobre os serviços."),
 };
-const slides = [
-  {image:"porsche", alt:"Porsche grafite limpo e seco", title:"Cuidado que se vê.", second:"Brilho que fica.", description:"Lavagem e detalhamento de carros e motos com atendimento a domicílio em Aracaju.", id:"comfort"},
-  {image:"bmw", alt:"Reflexos na pintura de um BMW grafite",title:"Polimento que", second:"realça a cor.",description:"Recupere o brilho da pintura e suavize marcas superficiais com o polimento da RDS.",id:"polimento"},
-  {image:"moto",alt:"Moto preta com detalhes dourados",title:"Duas rodas.",second:"Mesmo cuidado.",description:"Da carenagem às rodas, uma limpeza minuciosa para cada detalhe da sua moto.",id:"motos"}
-];
 const questions = [
  ["Qual lavagem devo escolher?","Para a limpeza de rotina, a Comfort combina lavagem externa e aspiração. A Sport acrescenta cera e cuidados com pneus, plásticos e couro. Para tratar também os vidros e descontaminar a pintura, escolha a Sportplus."],
  ["A RDS atende no meu endereço?","O atendimento é a domicílio em Aracaju. Informe seu bairro pelo WhatsApp para a equipe confirmar a disponibilidade e as condições necessárias no local."],
@@ -65,52 +60,23 @@ function Header(){
 
 type RequestQuote = {requestQuote:(id:string)=>void};
 function Hero({requestQuote}:RequestQuote){
- const [slide,go] = useState(0);
- const current=slides[slide];
- const touch=useRef<[number,number] | null>(null);
- function shift(n:number){go(old=>(old+n+slides.length)%slides.length)}
- return <section id="inicio" aria-label="Destaques da RDS" aria-roledescription="carrossel"
- onTouchStart={e=>{
-   const t=e.touches[0];
-   touch.current=e.touches.length===1 && !(e.target as Element).closest(".comparison,button,a,input")
-     ? [t.clientX,t.clientY] : null;
- }}
- onTouchCancel={()=>{touch.current=null}}
- onTouchEnd={e=>{
-   const start=touch.current;
-   touch.current=null;
-   if(!start) return;
-   const t=e.changedTouches[0], dx=t.clientX-start[0];
-   if(Math.abs(dx)>60 && Math.abs(dx)>1.5*Math.abs(t.clientY-start[1])) shift(dx>0?-1:1);
- }}>
-   <div className="stage" data-parallax data-comparing={slide===0?"true":undefined}>
-     {slides.map(({image,alt},index)=>
-      <div key={image} className={"shot shot-"+index+(index===slide?" lit":"")} inert={index!==slide} aria-hidden={index!==slide}>
-       {index===0 ? <PorscheCompare cover/> : <Photo name={image} alt={alt} width={1254} height={624} fetchPriority="low"/>}
-      </div>)}
+ return <section id="inicio" aria-label="Destaque da RDS">
+   <div className="stage" data-parallax data-comparing="true">
+     <div className="shot shot-0 lit"><PorscheCompare cover/></div>
    </div>
    <div className="shell hero-layout">
     <div className="copy">
      <h1 className="kicker"><i/>Estética automotiva em Aracaju</h1>
-     <div aria-live="polite" aria-atomic="true">
-      <div className="hero-text" key={slide}>
-       <div className="headline"><span>{current.title}</span> <span className="gold">{current.second}</span></div>
-       <p>{current.description}</p>
-      </div>
+     <div className="hero-text">
+      <div className="headline"><span>Cuidado que se vê.</span> <span className="gold">Brilho que fica.</span></div>
+      <p>Lavagem e detalhamento de carros e motos com atendimento a domicílio em Aracaju.</p>
      </div>
      <div className="actions">
-      <button className="btn primary" data-magnet onClick={()=>requestQuote(current.id)}><CalendarDays size={19} strokeWidth={2}/> <span>Agendar<span className="long-label">&nbsp;serviço</span></span></button>
+      <button className="btn primary" data-magnet onClick={()=>requestQuote("comfort")}><CalendarDays size={19} strokeWidth={2}/> <span>Agendar<span className="long-label">&nbsp;serviço</span></span></button>
       <a href="#lavagens" className="btn secondary">Ver lavagens <ChevronDown size={17}/></a>
      </div>
     </div>
     <div className="hero-footer">
-      <div className="stepper" role="group" aria-label="Imagens em destaque">
-       <button className="round" aria-label="Destaque anterior" onClick={()=>shift(-1)}><ChevronLeft/></button>
-       <button className="round" aria-label="Próximo destaque" onClick={()=>shift(1)}><ChevronRight/></button>
-       <span className="slide-num" aria-hidden="true">0{slide+1}</span>
-       <div className="tracks">{slides.map((s,index)=><button key={s.id} aria-label={"Mostrar "+s.title+" "+s.second} aria-pressed={slide===index} onClick={()=>go(index)}/>)}</div>
-       <span className="slide-total" aria-hidden="true">03</span>
-      </div>
       <a className="explore" href="#lavagens"><i/>Role para explorar</a>
       <a className="location" href="#atendimento"><MapPin aria-hidden="true" size={18}/>Aracaju, SE</a>
     </div>
