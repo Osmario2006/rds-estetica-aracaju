@@ -14,9 +14,12 @@ export default function Quote({ initialService, onClose }: {
   );
   const [carType, setCarType] = useState("Carro");
   const [neighborhood, setNeighborhood] = useState("");
+  // Um texto para carro e outro para moto, para o modelo de um não ir no pedido do outro.
+  const [models, setModels] = useState({ car: "", moto: "" });
   const isMoto = service === "motos";
   const vehicle = isMoto ? "Moto" : carType;
-  const href = whatsappUrl(service, vehicle, neighborhood);
+  const modelKey = isMoto ? "moto" : "car";
+  const href = whatsappUrl(service, vehicle, neighborhood, models[modelKey]);
   const message = new URL(href).searchParams.get("text");
 
   useLayoutEffect(() => {
@@ -78,7 +81,14 @@ export default function Quote({ initialService, onClose }: {
             ))}
           </div>
         </fieldset>
-        <label className="rq-bairro">
+        <label className="rq-campo">
+          Modelo do veículo (opcional)
+          <input
+            type="text" name="rq-modelo" maxLength={60} autoComplete="off" placeholder={isMoto ? "Ex.: CG 160" : "Ex.: Onix 2022"}
+            value={models[modelKey]} onChange={(event) => setModels({ ...models, [modelKey]: event.target.value })}
+          />
+        </label>
+        <label className="rq-campo">
           Bairro (opcional)
           <input
             type="text" name="rq-bairro" maxLength={60} autoComplete="address-level3" placeholder="Ex.: Atalaia"

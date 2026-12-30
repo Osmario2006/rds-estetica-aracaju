@@ -104,3 +104,9 @@ test("Bairro é opcional e entra limpo na mensagem", () => {
   assert.equal(texto("   "), texto());
   assert.match(texto("  Treze \n de   Julho "), /\nBairro: Treze de Julho\n/);
 });
+
+test("Modelo é opcional e entra limpo, entre o veículo e o bairro", () => {
+  const texto = (...extras) => new URL(whatsappUrl("sport", "Carro", ...extras)).searchParams.get("text");
+  assert.equal(texto("", "   "), texto());
+  assert.match(texto("Atalaia", "  Onix \n  2022 "), /\nVeículo: Carro\nModelo: Onix 2022\nBairro: Atalaia\n/);
+});

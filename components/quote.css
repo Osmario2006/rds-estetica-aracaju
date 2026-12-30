@@ -86,8 +86,8 @@ dialog.rds-quote {
   text-wrap: balance;
 }
 .rds-quote :checked + .rq-service .rq-price { color: #ffdea0; }
-.rds-quote .rq-bairro { display: block; margin-top: .95rem; font-size: .94rem; font-weight: 600; }
-.rds-quote .rq-bairro input {
+.rds-quote .rq-campo { display: block; margin-top: .95rem; font-size: .94rem; font-weight: 600; }
+.rds-quote .rq-campo input {
   display: block;
   width: 100%;
   min-height: 3rem;
@@ -100,7 +100,7 @@ dialog.rds-quote {
   font-weight: 400;
   cursor: text;
 }
-.rds-quote .rq-bairro input:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
+.rds-quote .rq-campo input:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
 .rds-quote .rq-preview { margin: .8rem 0; }
 .rds-quote .rq-preview summary { padding: .7rem 0; cursor: pointer; font-size: .9rem; color: #ddd; }
 .rds-quote .rq-preview p {
